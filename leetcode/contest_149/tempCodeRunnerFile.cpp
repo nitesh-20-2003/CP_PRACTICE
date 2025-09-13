@@ -1,0 +1,1 @@
+       // for(auto ele:freqs)cout<<ele.first<<" "<<ele.second<<endl;

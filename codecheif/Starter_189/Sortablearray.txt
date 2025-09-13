@@ -1,0 +1,471 @@
+DIFFICULTY:
+Easy
+
+PREREQUISITES:
+None
+
+PROBLEM:
+An array 
+B
+B is good if it can be converted to a strictly increasing array by performing the following operation several times:
+
+Choose an index 
+i
+i and a positive integer 
+X
+X, and replace 
+B
+i
+B 
+i
+​
+  by 
+B
+i
+ 
+mod
+ 
+X
+B 
+i
+​
+ modX.
+Given an array 
+A
+A, count the number of its subarrays that are good.
+Here, 
+N
+≤
+50
+N≤50 and 
+sum
+(
+N
+)
+≤
+500
+sum(N)≤500.
+
+EXPLANATION:
+The limits on 
+N
+N are quite small in this version, so a reasonable solution would be to try and solve for each subarray in linear time or so, resulting in 
+O
+(
+N
+3
+)
+O(N 
+3
+ ) overall which will be fast enough.
+This means the only thing we need to figure out is: when can an array be made strictly increasing using the given operation?
+
+Consider the array 
+A
+A.
+First, for a fixed index 
+i
+i, let’s analyze which values 
+A
+i
+A 
+i
+​
+  can possibly take.
+
+We can of course choose to not operate on index 
+i
+i at all, leaving the value at 
+A
+i
+A 
+i
+​
+ .
+If we do operate on it, the resulting value will be strictly smaller than 
+A
+i
+A 
+i
+​
+ .
+In particular, look at 
+A
+i
+ 
+mod
+ 
+X
+A 
+i
+​
+ modX where 
+X
+≤
+A
+i
+X≤A 
+i
+​
+ .
+If 
+X
+≤
+A
+i
+2
+X≤ 
+2
+A 
+i
+​
+ 
+​
+ , then we have 
+(
+A
+i
+ 
+mod
+ 
+X
+)
+<
+X
+<
+A
+i
+2
+(A 
+i
+​
+ modX)<X< 
+2
+A 
+i
+​
+ 
+​
+ 
+If 
+X
+>
+A
+i
+2
+X> 
+2
+A 
+i
+​
+ 
+​
+ , then we have 
+(
+A
+i
+ 
+mod
+ 
+X
+)
+=
+A
+i
+−
+X
+<
+A
+i
+−
+A
+i
+2
+=
+A
+i
+2
+(A 
+i
+​
+ modX)=A 
+i
+​
+ −X<A 
+i
+​
+ − 
+2
+A 
+i
+​
+ 
+​
+ = 
+2
+A 
+i
+​
+ 
+​
+ 
+So, no matter what we have 
+A
+i
+ 
+mod
+ 
+X
+<
+A
+i
+2
+A 
+i
+​
+ modX< 
+2
+A 
+i
+​
+ 
+​
+ .
+It’s not hard to see that all the values 
+0
+,
+1
+,
+2
+,
+…
+,
+⌈
+A
+i
+2
+⌉
+−
+1
+0,1,2,…,⌈ 
+2
+A 
+i
+​
+ 
+​
+ ⌉−1 are attainable, by choosing 
+X
+=
+A
+i
+,
+A
+i
+−
+1
+,
+A
+i
+−
+2
+,
+…
+X=A 
+i
+​
+ ,A 
+i
+​
+ −1,A 
+i
+​
+ −2,… respectively.
+So, 
+A
+i
+A 
+i
+​
+  can either be unchanged, or some integer in the range 
+[
+0
+,
+⌈
+A
+i
+2
+⌉
+−
+1
+]
+[0,⌈ 
+2
+A 
+i
+​
+ 
+​
+ ⌉−1].
+
+Now, we’re trying to make the array be strictly increasing.
+It’s not hard to see that this can be done greedily: make 
+A
+1
+A 
+1
+​
+  as small as possible, then make 
+A
+2
+A 
+2
+​
+  as small as possible while ensuring that it’s 
+>
+A
+1
+>A 
+1
+​
+ , then make 
+A
+3
+A 
+3
+​
+  small but 
+>
+A
+2
+>A 
+2
+​
+ , and so on.
+
+This leads to a simple algorithm:
+
+First, set 
+A
+1
+=
+0
+A 
+1
+​
+ =0, which is always possible.
+Then, for each 
+i
+=
+2
+,
+3
+,
+…
+,
+N
+i=2,3,…,N in order:
+If it’s possible to set 
+A
+i
+A 
+i
+​
+  to 
+A
+i
+−
+1
++
+1
+A 
+i−1
+​
+ +1, do that (note that we’ve already modified 
+A
+i
+−
+1
+A 
+i−1
+​
+  here).
+This is easy to check: the only condition is 
+A
+i
+−
+1
++
+1
+≤
+⌈
+A
+i
+2
+⌉
+−
+1
+A 
+i−1
+​
+ +1≤⌈ 
+2
+A 
+i
+​
+ 
+​
+ ⌉−1.
+If it’s not possible to do this, the only option is to leave 
+A
+i
+A 
+i
+​
+  unchanged.
+This can result in a sorted array only if 
+A
+i
+>
+A
+i
+−
+1
+A 
+i
+​
+ >A 
+i−1
+​
+ , so if this check fails then the array isn’t good.
+If all the elements can be set appropriately, we’ll have a strictly increasing array and be done; otherwise we won’t be.
+This process takes 
+O
+(
+N
+)
+O(N) time, so just running it for each subarray gives a solution in 
+O
+(
+N
+3
+)
+O(N 
+3
+ ) time which is good enough here.
+
+TIME COMPLEXITY:
+O
+(
+N
+3
+)
+O(N 
+3
+ ) per testcase.
+
+CODE:
+ Editorialist's code (PyPy3)
+To comment or read other comments
+
+Go to forum

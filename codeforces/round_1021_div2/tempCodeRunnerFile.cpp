@@ -1,0 +1,1 @@
+for(int i=0;i<store.size();i++)cout<<store[i]<<" ";
